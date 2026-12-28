@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản trị - THPT Lê Duẩn</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>QUẢN TRỊ WEBSITE</h2>
+    <nav>
+        <a href="index.html">Trang chủ</a>
+    </nav>
+</header>
+
+<section>
+    <h2>ĐĂNG NHẬP ADMIN</h2>
+
+    <input type="password" id="password"
+    placeholder="Nhập mật khẩu quản trị">
+
+    <button onclick="login()">Đăng nhập</button>
+
+    <div id="adminArea" style="display:none">
+        <h2>QUẢN LÝ BÀI ĐĂNG</h2>
+        <div id="adminPosts"></div>
+    </div>
+</section>
+
+<script>
+function login() {
+    const password =
+    document.getElementById("password").value;
+
+    if(password === "leduan123") {
+        document.getElementById("adminArea")
+        .style.display = "block";
+
+        showAdminPosts();
+    } else {
+        alert("Sai mật khẩu!");
+    }
+}
+
+function showAdminPosts() {
+    const posts = JSON.parse(
+        localStorage.getItem("posts") || "[]"
+    );
+
+    const area = document.getElementById("adminPosts");
+
+    area.innerHTML = "";
+
+    posts.forEach((post, index) => {
+        area.innerHTML += `
+        <div class="card">
+            <h3>${post.title}</h3>
+            <p>${post.author}</p>
+            <button onclick="deletePost(${index})">
+            Xóa bài viết
+            </button>
+        </div>`;
+    });
+}
+
+function deletePost(index) {
+    if(!confirm("Bạn muốn xóa bài viết này?")) return;
+
+    const posts = JSON.parse(
+        localStorage.getItem("posts") || "[]"
+    );
+
+    posts.splice(index, 1);
+
+    localStorage.setItem("posts", JSON.stringify(posts));
+
+    showAdminPosts();
+}
+</script>
+
+</body>
+</html>
